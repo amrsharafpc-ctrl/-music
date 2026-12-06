@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABODA MUSIC | مكتبة الألحان والأغاني الحصرية</title>
+    <!-- تحميل مكتبة Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خطوط Google Fonts: Cairo للعربية و Outfit للإنجليزية والأرقام -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        english: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#090A0F',
+                        studioCard: '#12151E',
+                        studioHover: '#191E2B',
+                        cyberTeal: '#00F5D4',
+                        warmGold: '#FFB703',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* إعدادات الخطوط والخلفية الأساسية */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #090A0F;
+            color: #F3F4F6;
+            overflow-x: hidden;
+            padding-bottom: 110px; /* مساحة للمشغل السفلي */
+        }
+
+        .font-en {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* تأثير الزجاج الضبابي (Glassmorphism) */
+        .glass-panel {
+            background: rgba(18, 21, 30, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-player {
+            background: rgba(11, 13, 20, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(0, 245, 212, 0.25);
+        }
+
+        /* إضاءة خلفية جمالية */
+        .hero-glow {
+            background: radial-gradient(circle at 20% 20%, rgba(0, 245, 212, 0.14) 0%, transparent 45%),
+                        radial-gradient(circle at 80% 30%, rgba(255, 183, 3, 0.12) 0%, transparent 45%);
+        }
+
+        /* تحريك أعمدة الإيكوالايزر أثناء التشغيل */
+        @keyframes eqBounce {
+            0%, 100% { height: 22%; }
+            50% { height: 95%; }
+        }
+
+        .eq-bar {
+            width: 3px;
+            background: linear-gradient(to top, #00F5D4, #FFB703);
+            border-radius: 999px;
+            height: 25%;
+            transition: height 0.2s ease;
+        }
+
+        .playing .eq-bar:nth-child(1) { animation: eqBounce 0.65s infinite ease-in-out; }
+        .playing .eq-bar:nth-child(2) { animation: eqBounce 0.45s infinite ease-in-out 0.15s; }
+        .playing .eq-bar:nth-child(3) { animation: eqBounce 0.75s infinite ease-in-out 0.3s; }
+        .playing .eq-bar:nth-child(4) { animation: eqBounce 0.55s infinite ease-in-out 0.1s; }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090A0F;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2636;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00F5D4;
+        }
+
+        /* شريط تقدم الصوت والصوت الجانبي */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 14px;
+            width: 14px;
+            border-radius: 50%;
+            background: #00F5D4;
+            margin-top: -4px;
+            box-shadow: 0 0 10px rgba(0, 245, 212, 0.8);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyberTeal selection:text-obsidian">
+
+    <!-- ==================== الشريط العلوي الثابت (Navbar) ==================== -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            
+            <!-- شعار الموقع (Logo) -->
+            <a href="#" class="flex items-center gap-3 group shrink-0">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyberTeal via-emerald-400 to-warmGold p-[2px] shadow-lg shadow-cyberTeal/20 group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center">
+                        <!-- أيقونة موجة صوتية SVG -->
+                        <svg class="w-6 h-6 text-cyberTeal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 10v3"/>
+                            <path d="M6 6v11"/>
+                            <path d="M10 3v18"/>
+                            <path d="M14 8v7"/>
+                            <path d="M18 5v13"/>
+                            <path d="M22 10v3"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-en font-extrabold text-xl sm:text-2xl tracking-wider bg-gradient-to-r from-white via-cyberTeal to-warmGold bg-clip-text text-transparent block leading-none">
+                        ABODA MUSIC
+                    </span>
+                    <span class="text-[11px] text-gray-400 font-medium tracking-wide">استوديو الألحان الحصرية</span>
+                </div>
+            </a>
+
+            <!-- شريط البحث الفوري -->
+            <div class="hidden md:flex flex-1 max-w-md relative">
+                <input 
+                    type="text" 
+                    id="searchInput"
+                    placeholder="ابحث باسم الأغنية، المود، أو النوع..." 
+                    class="w-full bg-white/5 border border-white/10 focus:border-cyberTeal/60 rounded-xl py-2.5 pr-11 pl-4 text-sm text-white placeholder-gray-400 outline-none transition-all focus:bg-white/10"
+                >
+                <svg class="w-5 h-5 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+
+            <!-- أزرار الإجراءات السريعة -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- زر أداة إضافة تراك جديد لصاحب الموقع -->
+                <button 
+                    onclick="openGeneratorModal()"
+                    class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-warmGold/50 text-xs sm:text-sm font-semibold text-warmGold transition-all"
+                    title="أداة مساعدة لتوليد كود إضافة أغنية جديدة"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    <span class="hidden sm:inline">إضافة تراك</span>
+                </button>
+
+                <!-- رابط قناة اليوتيوب -->
+                <a 
+                    href="https://www.youtube.com" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-red-600/20 transition-all"
+                >
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                    <span>قناتنا</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- شريط بحث للموبايل -->
+        <div class="md:hidden px-4 pb-3">
+            <div class="relative">
+                <input 
+                    type="text" 
+                    id="searchInputMobile"
+                    placeholder="ابحث باسم الأغنية أو المود..." 
+                    class="w-full bg-white/5 border border-white/10 focus:border-cyberTeal/60 rounded-xl py-2 pr-10 pl-4 text-sm text-white placeholder-gray-400 outline-none"
+                >
+                <svg class="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== قسم الواجهة الرئيسية (Hero Section) ==================== -->
+    <section class="relative hero-glow pt-10 pb-8 sm:pt-14 sm:pb-12 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+                <!-- ديكور خلفية هندسي خفيف -->
+                <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-cyberTeal/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -right-20 -top-20 w-72 h-72 bg-warmGold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                    <div class="max-w-2xl space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyberTeal/10 border border-cyberTeal/30 text-cyberTeal text-xs font-bold">
+                            <span class="w-2 h-2 rounded-full bg-cyberTeal animate-ping"></span>
+                            <span>تحميل مباشر ومجاني بدون إعلانات مزعجة</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+                            أهلاً بك في <span class="font-en text-cyberTeal">ABODA MUSIC</span>
+                            <span class="block text-xl sm:text-2xl lg:text-3xl font-bold text-gray-300 mt-2">
+                                مكتبة الألحان والأغاني الحصرية — استمع وحمّل بأعلى جودة
+                            </span>
+                        </h1>
+
+                        <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+                            مجموعة مختارة من المقطوعات الموسيقية، الألحان الدرامية، والبيتس الجاهزة للاستماع المباشر أو التحميل بصيغة MP3 عالية النقاء بضغطة زر واحدة.
+                        </p>
+
+                        <div class="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
+                            <button 
+                                onclick="playTrackByIndex(0)"
+                                class="flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyberTeal to-emerald-400 hover:brightness-110 text-obsidian font-extrabold text-sm sm:text-base shadow-lg shadow-cyberTeal/25 transition-all active:scale-95"
+                            >
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                                <span>تشغيل التراك المميز الآن</span>
+                            </button>
+
+                            <a 
+                                href="#tracksSection"
+                                class="px-6 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-sm sm:text-base transition-all"
+                            >
+                                تصفح المكتبة الكاملة
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة إحصائيات سريعة -->
+                    <div class="w-full lg:w-auto grid grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-4 shrink-0">
+                        <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-4 text-center lg:text-right flex flex-col lg:flex-row items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-cyberTeal/15 text-cyberTeal flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div id="totalTracksStat" class="font-en font-extrabold text-xl sm:text-2xl text-white">6</div>
+                                <div class="text-xs text-gray-400">تراكات حصرية</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-4 text-center lg:text-right flex flex-col lg:flex-row items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-warmGold/15 text-warmGold flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-en font-extrabold text-xl sm:text-2xl text-white">HQ MP3</div>
+                                <div class="text-xs text-gray-400">معالجة صوتية نقية</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-4 text-center lg:text-right flex flex-col lg:flex-row items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-en font-extrabold text-xl sm:text-2xl text-white">100%</div>
+                                <div class="text-xs text-gray-400">تحميل مجاني مباشر</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم التصنيفات وقائمة التراكات ==================== -->
+    <main id="tracksSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        
+        <!-- شريط الفلاتر وتبديل العرض -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <!-- أزرار الأقسام -->
+            <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar">
+                <!-- يتم توليد الأزرار ديناميكياً من JavaScript -->
+            </div>
+
+            <!-- عداد النتائج وتبديل شكل العرض -->
+            <div class="flex items-center justify-between md:justify-end gap-3 shrink-0">
+                <span id="resultsCount" class="text-xs sm:text-sm text-gray-400 font-medium">عرض 6 تراكات</span>
+                
+                <div class="flex items-center bg-studioCard border border-white/10 rounded-xl p-1">
+                    <button 
+                        id="gridViewBtn" 
+                        onclick="setViewMode('grid')"
+                        class="p-2 rounded-lg bg-cyberTeal text-obsidian transition-all"
+                        title="عرض شبكي"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                        </svg>
+                    </button>
+                    <button 
+                        id="listViewBtn" 
+                        onclick="setViewMode('list')"
+                        class="p-2 rounded-lg text-gray-400 hover:text-white transition-all"
+                        title="عرض قائمة"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- حاوية عرض التراكات -->
+        <div id="tracksContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- يتم توليد بطاقات الأغاني هنا عبر JavaScript -->
+        </div>
+
+        <!-- رسالة في حالة عدم وجود نتائج بحث -->
+        <div id="emptyState" class="hidden text-center py-16 glass-panel rounded-3xl">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-white/5 flex items-center justify-center text-gray-400">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">مفيش تراكات مطابقة لبحثك</h3>
+            <p class="text-sm text-gray-400 mb-4">جرب تكتب كلمة تانية أو اختار تصنيف "الكل"</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-cyberTeal text-obsidian font-bold text-sm">
+                عرض كل التراكات
+            </button>
+        </div>
+
+    </main>
+
+    <!-- ==================== تذييل الصفحة (Footer) ==================== -->
+    <footer class="border-t border-white/10 py-8 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-gray-400">
+            <div class="flex items-center gap-2">
+                <span class="font-en font-bold text-white">ABODA MUSIC</span>
+                <span>— جميع الحقوق محفوظة © 2026</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="openGeneratorModal()" class="text-cyberTeal hover:underline">
+                    مولّد كود إضافة التراكات
+                </button>
+                <span>•</span>
+                <span>مُصمم للاستماع والتحميل المباشر</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== مشغل الصوت السفلي الثابت (Sticky Audio Player) ==================== -->
+    <div id="bottomPlayer" class="fixed bottom-0 inset-x-0 z-50 glass-player px-4 py-3 sm:py-3.5 transition-transform duration-300">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 md:gap-6">
+            
+            <!-- معلومات التراك الحالي -->
+            <div class="flex items-center gap-3 w-full md:w-1/4 min-w-0">
+                <div id="playerArt" class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyberTeal to-warmGold flex items-center justify-center shrink-0 shadow-lg">
+                    <div id="playerEq" class="flex items-end gap-1 h-5">
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                    </div>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2">
+                        <h4 id="playerTitle" class="font-en font-bold text-sm sm:text-base text-white truncate">Heartbreak Crescendo</h4>
+                        <span id="demoBadge" class="hidden px-1.5 py-0.5 text-[10px] rounded bg-warmGold/20 text-warmGold font-semibold shrink-0">معاينة تجريبية</span>
+                    </div>
+                    <p id="playerCategory" class="text-xs text-gray-400 truncate">درامي وحزين • بيانو ووتريات</p>
+                </div>
+                <!-- زر تحميل سريع للموبايل -->
+                <a 
+                    id="playerDownloadMobile"
+                    href="#" 
+                    download
+                    onclick="handleDownloadClick(event)"
+                    class="md:hidden p-2.5 rounded-xl bg-cyberTeal text-obsidian font-bold shrink-0"
+                    title="تحميل MP3"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- أزرار التحكم وشريط التقدم -->
+            <div class="flex flex-col items-center gap-1.5 w-full md:w-2/4">
+                <div class="flex items-center gap-5">
+                    <!-- السابق (في RTL السهم لليمين هو السابق) -->
+                    <button onclick="prevTrack()" class="text-gray-400 hover:text-white transition-colors p-1" title="التراك السابق">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M5.5 18V6h2v12h-2zm3.5-6l9.5 6V6l-9.5 6z" transform="scale(-1,1) translate(-24,0)"/>
+                        </svg>
+                    </button>
+
+                    <!-- زر تشغيل / إيقاف مؤقت -->
+                    <button 
+                        id="playPauseBtn" 
+                        onclick="togglePlayPause()"
+                        class="w-11 h-11 rounded-full bg-cyberTeal hover:scale-105 text-obsidian flex items-center justify-center shadow-lg shadow-cyberTeal/30 transition-all"
+                        title="تشغيل / إيقاف"
+                    >
+                        <svg id="playIcon" class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <svg id="pauseIcon" class="w-5 h-5 fill-current hidden" viewBox="0 0 24 24">
+                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                        </svg>
+                    </button>
+
+                    <!-- التالي -->
+                    <button onclick="nextTrack()" class="text-gray-400 hover:text-white transition-colors p-1" title="التراك التالي">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" transform="scale(-1,1) translate(-24,0)"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- شريط الوقت والتقديم -->
+                <div class="w-full flex items-center gap-3 text-[11px] font-en text-gray-400" dir="ltr">
+                    <span id="currentTimeLabel" class="w-10 text-right">0:00</span>
+                    <input type="range" id="seekSlider" min="0" max="100" value="0" class="flex-1">
+                    <span id="durationLabel" class="w-10 text-left">3:03</span>
+                </div>
+            </div>
+
+            <!-- التحكم في الصوت وزر التحميل للكمبيوتر -->
+            <div class="hidden md:flex items-center justify-end gap-4 w-1/4">
+                <div class="flex items-center gap-2 w-28" dir="ltr">
+                    <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                    </svg>
+                    <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.85" class="w-full">
+                </div>
+
+                <a 
+                    id="playerDownloadDesktop"
+                    href="#" 
+                    download
+                    onclick="handleDownloadClick(event)"
+                    class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyberTeal to-emerald-400 hover:brightness-110 text-obsidian font-extrabold text-xs shadow-md shadow-cyberTeal/20 transition-all shrink-0"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    <span>تحميل MP3</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة مولّد كود إضافة تراك جديد (Modal) ==================== -->
+    <div id="generatorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-panel rounded-3xl max-w-lg w-full p-6 sm:p-7 border border-white/15 shadow-2xl relative animate-fadeIn">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-white">إضافة تراك جديد للموقع</h3>
+                    <p class="text-xs text-gray-400">املأ البيانات واضغط "نسخ الكود" وضعه في قائمة <code class="text-cyberTeal font-en">TRACKS_DATA</code></p>
+                </div>
+                <button onclick="closeGeneratorModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="space-y-3.5 text-sm">
+                <div>
+                    <label class="block text-gray-300 font-semibold mb-1">اسم الأغنية أو المقطع</label>
+                    <input type="text" id="genTitle" placeholder="مثال: Midnight Tears" class="w-full bg-obsidian border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:border-cyberTeal outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-gray-300 font-semibold mb-1">القسم / التصنيف</label>
+                        <select id="genCategory" class="w-full bg-obsidian border border-white/10 rounded-xl px-3 py-2.5 text-white focus:border-cyberTeal outline-none">
+                            <option value="درامي وحزين">درامي وحزين</option>
+                            <option value="رومانسي">رومانسي</option>
+                            <option value="راب وتراب">راب وتراب</option>
+                            <option value="مهرجانات وشعبي">مهرجانات وشعبي</option>
+                            <option value="موسيقى خلفية">موسيقى خلفية</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 font-semibold mb-1">المدة (دقيقة:ثانية)</label>
+                        <input type="text" id="genDuration" placeholder="03:15" value="03:15" class="w-full bg-obsidian border border-white/10 rounded-xl px-3.5 py-2.5 text-white font-en focus:border-cyberTeal outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gray-300 font-semibold mb-1">وصف قصير أو الآلات</label>
+                    <input type="text" id="genMood" placeholder="مثال: بيانو هادي مع وتريات درامية" class="w-full bg-obsidian border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:border-cyberTeal outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-gray-300 font-semibold mb-1">رابط ملف MP3 (مسار محلي أو رابط مباشر)</label>
+                    <input type="text" id="genUrl" placeholder="tracks/song_name.mp3 أو رابط مباشر" class="w-full bg-obsidian border border-white/10 rounded-xl px-3.5 py-2.5 text-white font-en text-left focus:border-cyberTeal outline-none" dir="ltr">
+                </div>
+
+                <div class="pt-2">
+                    <label class="block text-xs text-gray-400 mb-1">الكود الجاهز للنسخ:</label>
+                    <pre id="generatedCodeOutput" dir="ltr" class="bg-obsidian border border-white/10 rounded-xl p-3 text-xs text-cyberTeal font-mono overflow-x-auto select-all"></pre>
+                </div>
+
+                <div class="flex items-center gap-3 pt-2">
+                    <button onclick="copyGeneratedCode()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-cyberTeal to-emerald-400 text-obsidian font-extrabold text-sm hover:brightness-110 transition-all">
+                        نسخ الكود للحافظة
+                    </button>
+                    <button onclick="previewAddTrackLive()" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm transition-all">
+                        إضافة فورية للمعاينة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== إشعار منبثق (Toast Notification) ==================== -->
+    <div id="toastBox" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 hidden">
+        <div class="glass-panel border border-cyberTeal/40 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-sm font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyberTeal"></span>
+            <span id="toastMessage">تم النسخ بنجاح!</span>
+        </div>
+    </div>
+
+    <!-- عنصر الصوت المخفي لتشغيل ملفات MP3 الحقيقية -->
+    <audio id="htmlAudio" preload="metadata"></audio>
+
+    <!-- ==================== كود البرمجة والتحكم (JavaScript) ==================== -->
+    <script>
+        /**
+         * ============================================================================
+         * قائمة التراكات والأغاني (TRACKS_DATA)
+         * لتعديل أو إضافة أغنية جديدة: انسخ أي عنصر من العناصر بالأسفل وغير بياناته،
+         * وضع مسار ملف الـ MP3 (مثل: "tracks/Heartbreak_Crescendo.mp3") أو رابط مباشر.
+         * ============================================================================
+         */
+        const TRACKS_DATA = [
+            {
+                id: 1,
+                title: "Heartbreak Crescendo",
+                category: "درامي وحزين",
+                mood: "بيانو ووتريات درامية • 72 BPM",
+                duration: "03:03",
+                // ضع هنا مسار ملفك المعدل بعد وضعه في مجلد tracks بجانب ملف index.html
+                audioUrl: "tracks/Heartbreak_Crescendo.mp3",
+                downloadUrl: "tracks/Heartbreak_Crescendo.mp3",
+                gradient: "from-cyan-500 via-teal-600 to-emerald-700",
+                featured: true
+            },
+            {
+                id: 2,
+                title: "ليالي القاهرة (Cairo Nights)",
+                category: "رومانسي",
+                mood: "جيتار شرقي وإيقاع هادي • 88 BPM",
+                duration: "02:48",
+                audioUrl: "#", // '#' تعني معاينة تجريبية حتى تضع رابط ملفك
+                downloadUrl: "#",
+                gradient: "from-amber-500 via-orange-600 to-rose-700",
+                featured: false
+            },
+            {
+                id: 3,
+                title: "دموع الصمت (Silent Tears)",
+                category: "درامي وحزين",
+                mood: "كمنجات حزينة مع خلفية سينمائية • 68 BPM",
+                duration: "03:24",
+                audioUrl: "#",
+                downloadUrl: "#",
+                gradient: "from-indigo-500 via-blue-600 to-cyan-700",
+                featured: false
+            },
+            {
+                id: 4,
+                title: "خطوة لقدام (Street Pulse)",
+                category: "راب وتراب",
+                mood: "بيس عميق وإيقاع تراب مصري • 135 BPM",
+                duration: "02:35",
+                audioUrl: "#",
+                downloadUrl: "#",
+                gradient: "from-purple-600 via-violet-700 to-indigo-800",
+                featured: false
+            },
+            {
+                id: 5,
+                title: "سهر الليل (Shaabi Vibe)",
+                category: "مهرجانات وشعبي",
+                mood: "إيقاع شعبي عصري ومزمار • 118 BPM",
+                duration: "03:12",
+                audioUrl: "#",
+                downloadUrl: "#",
+                gradient: "from-rose-500 via-pink-600 to-amber-600",
+                featured: false
+            },
+            {
+                id: 6,
+                title: "سكون الفجر (Ambient Dawn)",
+                category: "موسيقى خلفية",
+                mood: "موسيقى هادئة للمونتاج والتركيز • 60 BPM",
+                duration: "04:05",
+                audioUrl: "#",
+                downloadUrl: "#",
+                gradient: "from-emerald-500 via-teal-600 to-sky-700",
+                featured: false
+            }
+        ];
+
+        const CATEGORIES = [
+            "الكل",
+            "درامي وحزين",
+            "رومانسي",
+            "راب وتراب",
+            "مهرجانات وشعبي",
+            "موسيقى خلفية"
+        ];
+
+        // متغيرات حالة التطبيق
+        let activeCategory = "الكل";
+        let searchQuery = "";
+        let viewMode = "grid"; // 'grid' أو 'list'
+        let currentTrackIndex = 0;
+        let isPlaying = false;
+        let isUsingDemoSynth = false;
+
+        // عناصر DOM
+        const htmlAudio = document.getElementById("htmlAudio");
+        const tracksContainer = document.getElementById("tracksContainer");
+        const categoryFilters = document.getElementById("categoryFilters");
+        const searchInput = document.getElementById("searchInput");
+        const searchInputMobile = document.getElementById("searchInputMobile");
+        const emptyState = document.getElementById("emptyState");
+        const resultsCount = document.getElementById("resultsCount");
+        const totalTracksStat = document.getElementById("totalTracksStat");
+
+        // عناصر المشغل
+        const playIcon = document.getElementById("playIcon");
+        const pauseIcon = document.getElementById("pauseIcon");
+        const playerEq = document.getElementById("playerEq");
+        const playerTitle = document.getElementById("playerTitle");
+        const playerCategory = document.getElementById("playerCategory");
+        const playerArt = document.getElementById("playerArt");
+        const demoBadge = document.getElementById("demoBadge");
+        const seekSlider = document.getElementById("seekSlider");
+        const volumeSlider = document.getElementById("volumeSlider");
+        const currentTimeLabel = document.getElementById("currentTimeLabel");
+        const durationLabel = document.getElementById("durationLabel");
+        const playerDownloadDesktop = document.getElementById("playerDownloadDesktop");
+        const playerDownloadMobile = document.getElementById("playerDownloadMobile");
+
+        // نظام صوت تجريبي مدمج (Web Audio API) في حال لم يتم ربط ملف MP3 حقيقي بعد
+        let audioCtx = null;
+        let demoInterval = null;
+        let demoElapsed = 0;
+        const DEMO_TOTAL_SECONDS = 30;
+
+        function startDemoSynth(trackIndex) {
+            stopDemoSynth();
+            isUsingDemoSynth = true;
+            demoBadge.classList.remove("hidden");
+
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+
+                // نغمات هادئة تختلف حسب التراك للمعاينة
+                const chordSets = [
+                    [220.00, 261.63, 329.63], // Am (درامي)
+                    [261.63, 329.63, 392.00], // C (رومانسي)
+                    [196.00, 233.08, 293.66], // Gm (حزين)
+                    [146.83, 220.00, 293.66], // D5 (راب)
+                    [246.94, 293.66, 369.99], // Bm (شعبي)
+                    [174.61, 220.00, 261.63]  // Fmaj (خلفية)
+                ];
+                const notes = chordSets[trackIndex % chordSets.length];
+                let step = 0;
+
+                const playNote = () => {
+                    if (!isPlaying || !isUsingDemoSynth) return;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+                    
+                    const vol = parseFloat(volumeSlider.value) * 0.12;
+                    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(Math.max(0.002, vol), audioCtx.currentTime + 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.75);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.8);
+                    step++;
+                };
+
+                playNote();
+                durationLabel.textContent = "0:30";
+
+                demoInterval = setInterval(() => {
+                    if (!isPlaying) return;
+                    demoElapsed += 0.5;
+                    if (step % 2 === 0) playNote();
+
+                    const pct = Math.min(100, (demoElapsed / DEMO_TOTAL_SECONDS) * 100);
+                    seekSlider.value = pct;
+                    currentTimeLabel.textContent = formatTime(demoElapsed);
+
+                    if (demoElapsed >= DEMO_TOTAL_SECONDS) {
+                        demoElapsed = 0;
+                        nextTrack();
+                    }
+                }, 500);
+            } catch (e) {
+                console.warn("Web Audio preview unavailable:", e);
+            }
+        }
+
+        function stopDemoSynth() {
+            isUsingDemoSynth = false;
+            demoBadge.classList.add("hidden");
+            if (demoInterval) {
+                clearInterval(demoInterval);
+                demoInterval = null;
+            }
+        }
+
+        // تنسيق الثواني إلى 0:00
+        function formatTime(sec) {
+            if (!sec || isNaN(sec)) return "0:00";
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? "0" : ""}${s}`;
+        }
+
+        // عرض إشعار للمستخدم
+        function showToast(msg) {
+            const toastBox = document.getElementById("toastBox");
+            const toastMessage = document.getElementById("toastMessage");
+            toastMessage.textContent = msg;
+            toastBox.classList.remove("hidden");
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toastBox.classList.add("hidden");
+            }, 3200);
+        }
+
+        // بناء أزرار التصنيفات
+        function renderCategories() {
+            categoryFilters.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === activeCategory;
+                return `
+                    <button 
+                        onclick="selectCategory('${cat}')"
+                        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+                            isActive 
+                            ? "bg-cyberTeal text-obsidian shadow-lg shadow-cyberTeal/20" 
+                            : "bg-studioCard hover:bg-studioHover text-gray-300 border border-white/10"
+                        }"
+                    >
+                        ${cat}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderTracks();
+        }
+
+        function resetFilters() {
+            activeCategory = "الكل";
+            searchQuery = "";
+            if (searchInput) searchInput.value = "";
+            if (searchInputMobile) searchInputMobile.value = "";
+            renderCategories();
+            renderTracks();
+        }
+
+        function setViewMode(mode) {
+            viewMode = mode;
+            const gridBtn = document.getElementById("gridViewBtn");
+            const listBtn = document.getElementById("listViewBtn");
+
+            if (mode === "grid") {
+                gridBtn.className = "p-2 rounded-lg bg-cyberTeal text-obsidian transition-all";
+                listBtn.className = "p-2 rounded-lg text-gray-400 hover:text-white transition-all";
+                tracksContainer.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6";
+            } else {
+                listBtn.className = "p-2 rounded-lg bg-cyberTeal text-obsidian transition-all";
+                gridBtn.className = "p-2 rounded-lg text-gray-400 hover:text-white transition-all";
+                tracksContainer.className = "flex flex-col gap-3.5";
+            }
+            renderTracks();
+        }
+
+        // رسم بطاقات التراكات
+        function renderTracks() {
+            totalTracksStat.textContent = TRACKS_DATA.length;
+
+            const filtered = TRACKS_DATA.filter(track => {
+                const matchesCat = activeCategory === "الكل" || track.category === activeCategory;
+                const q = searchQuery.trim().toLowerCase();
+                const matchesQuery = !q || 
+                    track.title.toLowerCase().includes(q) || 
+                    track.category.toLowerCase().includes(q) || 
+                    track.mood.toLowerCase().includes(q);
+                return matchesCat && matchesQuery;
+            });
+
+            resultsCount.textContent = `عرض ${filtered.length} من ${TRACKS_DATA.length} تراكات`;
+
+            if (filtered.length === 0) {
+                tracksContainer.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+
+            tracksContainer.innerHTML = filtered.map(track => {
+                const realIndex = TRACKS_DATA.findIndex(t => t.id === track.id);
+                const isCurrent = realIndex === currentTrackIndex;
+                const isThisPlaying = isCurrent && isPlaying;
+
+                if (viewMode === "list") {
+                    // وضع القائمة (List View)
+                    return `
+                        <div class="glass-panel rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-4 hover:border-cyberTeal/40 transition-all ${isCurrent ? "border-cyberTeal/60 bg-studioHover/90" : ""}">
+                            <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                                <button 
+                                    onclick="playTrackByIndex(${realIndex})"
+                                    class="w-12 h-12 rounded-xl bg-gradient-to-br ${track.gradient} flex items-center justify-center text-white shrink-0 shadow-md hover:scale-105 transition-transform"
+                                >
+                                    ${isThisPlaying 
+                                        ? `<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`
+                                        : `<svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`
+                                    }
+                                </button>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-2">
+                                        <h3 class="font-en font-bold text-base text-white truncate">${track.title}</h3>
+                                        ${track.featured ? `<span class="px-2 py-0.5 text-[10px] rounded-full bg-warmGold/20 text-warmGold font-bold shrink-0">مميز</span>` : ""}
+                                    </div>
+                                    <p class="text-xs text-gray-400 truncate">${track.category} • ${track.mood}</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 shrink-0">
+                                <span class="hidden sm:inline font-en text-xs text-gray-400 bg-white/5 px-2.5 py-1 rounded-lg">${track.duration}</span>
+                                <a 
+                                    href="${track.downloadUrl}" 
+                                    download="${track.title}.mp3"
+                                    onclick="handleCardDownload(event, ${realIndex})"
+                                    class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-cyberTeal hover:brightness-110 text-obsidian font-extrabold text-xs transition-all"
+                                >
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                    </svg>
+                                    <span>تحميل</span>
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // وضع الشبكة (Grid View)
+                return `
+                    <article class="glass-panel rounded-3xl p-5 flex flex-col justify-between group hover:-translate-y-1 hover:border-cyberTeal/40 transition-all duration-300 ${isCurrent ? "border-cyberTeal/60 ring-1 ring-cyberTeal/30" : ""}">
+                        <div>
+                            <!-- صورة الغلاف الديناميكية مع الموجة الصوتية -->
+                            <div class="relative h-40 rounded-2xl bg-gradient-to-br ${track.gradient} p-4 mb-4 flex flex-col justify-between overflow-hidden">
+                                <div class="flex items-center justify-between z-10">
+                                    <span class="px-3 py-1 rounded-full bg-black/45 backdrop-blur-md text-white text-xs font-bold">
+                                        ${track.category}
+                                    </span>
+                                    <span class="font-en text-xs font-bold bg-black/45 backdrop-blur-md text-white px-2.5 py-1 rounded-lg">
+                                        ${track.duration}
+                                    </span>
+                                </div>
+
+                                <!-- شكل موجة صوتية تزيينية -->
+                                <svg class="w-full h-14 text-white/30 group-hover:text-white/50 transition-colors" viewBox="0 0 200 40" fill="currentColor">
+                                    <rect x="4" y="15" width="3" height="10" rx="1.5"/>
+                                    <rect x="12" y="8" width="3" height="24" rx="1.5"/>
+                                    <rect x="20" y="12" width="3" height="16" rx="1.5"/>
+                                    <rect x="28" y="4" width="3" height="32" rx="1.5"/>
+                                    <rect x="36" y="10" width="3" height="20" rx="1.5"/>
+                                    <rect x="44" y="6" width="3" height="28" rx="1.5"/>
+                                    <rect x="52" y="14" width="3" height="12" rx="1.5"/>
+                                    <rect x="60" y="3" width="3" height="34" rx="1.5"/>
+                                    <rect x="68" y="9" width="3" height="22" rx="1.5"/>
+                                    <rect x="76" y="13" width="3" height="14" rx="1.5"/>
+                                    <rect x="84" y="5" width="3" height="30" rx="1.5"/>
+                                    <rect x="92" y="11" width="3" height="18" rx="1.5"/>
+                                    <rect x="100" y="2" width="3" height="36" rx="1.5"/>
+                                    <rect x="108" y="8" width="3" height="24" rx="1.5"/>
+                                    <rect x="116" y="14" width="3" height="12" rx="1.5"/>
+                                    <rect x="124" y="6" width="3" height="28" rx="1.5"/>
+                                    <rect x="132" y="10" width="3" height="20" rx="1.5"/>
+                                    <rect x="140" y="4" width="3" height="32" rx="1.5"/>
+                                    <rect x="148" y="12" width="3" height="16" rx="1.5"/>
+                                    <rect x="156" y="7" width="3" height="26" rx="1.5"/>
+                                    <rect x="164" y="15" width="3" height="10" rx="1.5"/>
+                                    <rect x="172" y="9" width="3" height="22" rx="1.5"/>
+                                    <rect x="180" y="13" width="3" height="14" rx="1.5"/>
+                                    <rect x="188" y="16" width="3" height="8" rx="1.5"/>
+                                </svg>
+
+                                <!-- زر تشغيل دائري عائم -->
+                                <button 
+                                    onclick="playTrackByIndex(${realIndex})"
+                                    class="absolute bottom-3 left-3 w-12 h-12 rounded-full bg-obsidian/90 hover:bg-cyberTeal text-cyberTeal hover:text-obsidian flex items-center justify-center shadow-xl transition-all group-hover:scale-105"
+                                    title="تشغيل المعاينة"
+                                >
+                                    ${isThisPlaying 
+                                        ? `<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`
+                                        : `<svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`
+                                    }
+                                </button>
+                            </div>
+
+                            <!-- عنوان التراك والوصف -->
+                            <div class="mb-4">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <h3 class="font-en font-extrabold text-lg text-white group-hover:text-cyberTeal transition-colors truncate">
+                                        ${track.title}
+                                    </h3>
+                                    ${track.featured ? `<span class="px-2 py-0.5 text-[10px] rounded-md bg-warmGold/15 border border-warmGold/30 text-warmGold font-bold shrink-0">الأكثر استماعاً</span>` : ""}
+                                </div>
+                                <p class="text-xs text-gray-400 leading-relaxed">${track.mood}</p>
+                            </div>
+                        </div>
+
+                        <!-- أزرار التشغيل والتحميل -->
+                        <div class="pt-3 border-t border-white/10 flex items-center gap-2.5">
+                            <button 
+                                onclick="playTrackByIndex(${realIndex})"
+                                class="flex-1 py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
+                            >
+                                <span>${isThisPlaying ? "إيقاف مؤقت" : "استماع"}</span>
+                            </button>
+
+                            <a 
+                                href="${track.downloadUrl}" 
+                                download="${track.title}.mp3"
+                                onclick="handleCardDownload(event, ${realIndex})"
+                                class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyberTeal to-emerald-400 hover:brightness-110 text-obsidian font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-cyberTeal/15 transition-all"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                </svg>
+                                <span>تحميل MP3</span>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // تحديث واجهة المشغل السفلي
+        function updatePlayerUI() {
+            const track = TRACKS_DATA[currentTrackIndex];
+            if (!track) return;
+
+            playerTitle.textContent = track.title;
+            playerCategory.textContent = `${track.category} • ${track.mood}`;
+            playerArt.className = `w-12 h-12 rounded-xl bg-gradient-to-br ${track.gradient} flex items-center justify-center shrink-0 shadow-lg`;
+            
+            playerDownloadDesktop.href = track.downloadUrl;
+            playerDownloadDesktop.setAttribute("download", `${track.title}.mp3`);
+            playerDownloadMobile.href = track.downloadUrl;
+            playerDownloadMobile.setAttribute("download", `${track.title}.mp3`);
+
+            if (isPlaying) {
+                playIcon.classList.add("hidden");
+                pauseIcon.classList.remove("hidden");
+                playerEq.classList.add("playing");
+            } else {
+                playIcon.classList.remove("hidden");
+                pauseIcon.classList.add("hidden");
+                playerEq.classList.remove("playing");
+            }
+            renderTracks();
+        }
+
+        // تشغيل تراك معين بالفهرس
+        function playTrackByIndex(index) {
+            if (index === currentTrackIndex && isPlaying) {
+                togglePlayPause();
+                return;
+            }
+
+            currentTrackIndex = index;
+            const track = TRACKS_DATA[currentTrackIndex];
+            demoElapsed = 0;
+            seekSlider.value = 0;
+            currentTimeLabel.textContent = "0:00";
+            durationLabel.textContent = track.duration;
+
+            stopDemoSynth();
+            htmlAudio.pause();
+
+            // إذا كان هناك رابط ملف صوتي حقيقي
+            if (track.audioUrl && track.audioUrl !== "#") {
+                htmlAudio.src = track.audioUrl;
+                htmlAudio.volume = parseFloat(volumeSlider.value);
+                htmlAudio.play()
+                    .then(() => {
+                        isPlaying = true;
+                        updatePlayerUI();
+                    })
+                    .catch(() => {
+                        // في حال لم يجد المتصفح الملف محلياً بعد، يشغّل المعاينة التجريبية تلقائياً
+                        isPlaying = true;
+                        startDemoSynth(currentTrackIndex);
+                        updatePlayerUI();
+                    });
+            } else {
+                isPlaying = true;
+                startDemoSynth(currentTrackIndex);
+                updatePlayerUI();
+            }
+        }
+
+        function togglePlayPause() {
+            const track = TRACKS_DATA[currentTrackIndex];
+            if (!track) return;
+
+            if (isPlaying) {
+                isPlaying = false;
+                if (isUsingDemoSynth) {
+                    stopDemoSynth();
+                } else {
+                    htmlAudio.pause();
+                }
+                updatePlayerUI();
+            } else {
+                if (track.audioUrl && track.audioUrl !== "#" && htmlAudio.src) {
+                    htmlAudio.play()
+                        .then(() => {
+                            isPlaying = true;
+                            updatePlayerUI();
+                        })
+                        .catch(() => {
+                            isPlaying = true;
+                            startDemoSynth(currentTrackIndex);
+                            updatePlayerUI();
+                        });
+                } else {
+                    isPlaying = true;
+                    startDemoSynth(currentTrackIndex);
+                    updatePlayerUI();
+                }
+            }
+        }
+
+        function nextTrack() {
+            const nextIdx = (currentTrackIndex + 1) % TRACKS_DATA.length;
+            playTrackByIndex(nextIdx);
+        }
+
+        function prevTrack() {
+            const prevIdx = (currentTrackIndex - 1 + TRACKS_DATA.length) % TRACKS_DATA.length;
+            playTrackByIndex(prevIdx);
+        }
+
+        // التعامل مع التحميل وتنبيه المستخدم إذا كان الرابط تجريبياً
+        function handleCardDownload(event, index) {
+            const track = TRACKS_DATA[index];
+            if (!track.downloadUrl || track.downloadUrl === "#") {
+                event.preventDefault();
+                showToast("هذا تراك تجريبي — ضع رابط ملف الـ MP3 الخاص بك في الكود للتنزيل المباشر!");
+            } else {
+                showToast(`جاري بدء تحميل: ${track.title}`);
+            }
+        }
+
+        function handleDownloadClick(event) {
+            handleCardDownload(event, currentTrackIndex);
+        }
+
+        // أحداث عنصر Audio الحقيقي
+        htmlAudio.addEventListener("timeupdate", () => {
+            if (isUsingDemoSynth || !htmlAudio.duration) return;
+            const pct = (htmlAudio.currentTime / htmlAudio.duration) * 100;
+            seekSlider.value = pct;
+            currentTimeLabel.textContent = formatTime(htmlAudio.currentTime);
+            durationLabel.textContent = formatTime(htmlAudio.duration);
+        });
+
+        htmlAudio.addEventListener("ended", () => {
+            nextTrack();
+        });
+
+        seekSlider.addEventListener("input", () => {
+            if (isUsingDemoSynth) {
+                demoElapsed = (seekSlider.value / 100) * DEMO_TOTAL_SECONDS;
+                currentTimeLabel.textContent = formatTime(demoElapsed);
+            } else if (htmlAudio.duration) {
+                htmlAudio.currentTime = (seekSlider.value / 100) * htmlAudio.duration;
+            }
+        });
+
+        volumeSlider.addEventListener("input", () => {
+            htmlAudio.volume = parseFloat(volumeSlider.value);
+        });
+
+        // البحث الفوري
+        [searchInput, searchInputMobile].forEach(input => {
+            if (!input) return;
+            input.addEventListener("input", (e) => {
+                searchQuery = e.target.value;
+                if (searchInput && input !== searchInput) searchInput.value = searchQuery;
+                if (searchInputMobile && input !== searchInputMobile) searchInputMobile.value = searchQuery;
+                renderTracks();
+            });
+        });
+
+        // ==================== أداة مولّد كود إضافة تراك جديد ====================
+        const generatorModal = document.getElementById("generatorModal");
+        const genTitle = document.getElementById("genTitle");
+        const genCategory = document.getElementById("genCategory");
+        const genDuration = document.getElementById("genDuration");
+        const genMood = document.getElementById("genMood");
+        const genUrl = document.getElementById("genUrl");
+        const generatedCodeOutput = document.getElementById("generatedCodeOutput");
+
+        function updateGeneratedSnippet() {
+            const title = genTitle.value.trim() || "New Track Title";
+            const category = genCategory.value;
+            const duration = genDuration.value.trim() || "03:00";
+            const mood = genMood.value.trim() || "مقطوعة موسيقية حصرية";
+            const url = genUrl.value.trim() || "tracks/new_track.mp3";
+            const nextId = TRACKS_DATA.length + 1;
+
+            const snippet = `{
+    id: ${nextId},
+    title: "${title}",
+    category: "${category}",
+    mood: "${mood}",
+    duration: "${duration}",
+    audioUrl: "${url}",
+    downloadUrl: "${url}",
+    gradient: "from-cyan-500 via-teal-600 to-emerald-700",
+    featured: false
+},`;
+            generatedCodeOutput.textContent = snippet;
+        }
+
+        [genTitle, genCategory, genDuration, genMood, genUrl].forEach(el => {
+            el.addEventListener("input", updateGeneratedSnippet);
+        });
+
+        function openGeneratorModal() {
+            updateGeneratedSnippet();
+            generatorModal.classList.remove("hidden");
+            generatorModal.classList.add("flex");
+        }
+
+        function closeGeneratorModal() {
+            generatorModal.classList.add("hidden");
+            generatorModal.classList.remove("flex");
+        }
+
+        function copyGeneratedCode() {
+            const text = generatedCodeOutput.textContent;
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = text;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempTextArea);
+            showToast("تم نسخ كود الأغنية! الصقه داخل TRACKS_DATA في الملف.");
+        }
+
+        function previewAddTrackLive() {
+            const title = genTitle.value.trim() || "تراك تجريبي جديد";
+            const url = genUrl.value.trim() || "#";
+            TRACKS_DATA.unshift({
+                id: Date.now(),
+                title: title,
+                category: genCategory.value,
+                mood: genMood.value.trim() || "مقطوعة موسيقية حصرية",
+                duration: genDuration.value.trim() || "03:00",
+                audioUrl: url,
+                downloadUrl: url,
+                gradient: "from-amber-500 via-orange-600 to-rose-700",
+                featured: true
+            });
+            currentTrackIndex = 0;
+            renderTracks();
+            updatePlayerUI();
+            closeGeneratorModal();
+            showToast(`تمت إضافة "${title}" للمعاينة المباشرة!`);
+        }
+
+        // التهيئة عند فتح الصفحة
+        window.addEventListener("DOMContentLoaded", () => {
+            renderCategories();
+            renderTracks();
+            updatePlayerUI();
+        });
+    </script>
+</body>
+</html>
